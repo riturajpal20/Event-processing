@@ -29,7 +29,7 @@ async def event_producer():
                 "user_id": random.randint(1, 10000),
                 "product_id": random.randint(1, 5000),
                 "category": random.choice(categories),
-                "price": round(random.uniform(10, 500), 2),
+                "price": round(random.uniform(10, 500)),
                 "quantity": random.randint(1, 5)
             }
 

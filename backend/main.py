@@ -5,6 +5,7 @@ from backend.event_generator import event_producer
 from backend.workers import start_workers
 from backend.websocket_manager import manager, metrics_stream
 from backend.config import WORKER_COUNT
+from backend.calculate_event_generation import calculate_event_rate
 
 
 app = FastAPI()
@@ -18,6 +19,7 @@ async def startup():
     await start_workers(WORKER_COUNT)
 
     asyncio.create_task(metrics_stream())
+    asyncio.create_task(calculate_event_rate())
 
 
 @app.websocket("/ws")

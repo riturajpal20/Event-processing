@@ -1,3 +1,6 @@
+import asyncio
+from backend.metrics import metrics
+
 async def calculate_event_rate():
 
     last_count = metrics.events_generated
